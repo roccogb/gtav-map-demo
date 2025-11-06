@@ -9,7 +9,6 @@ const icons = {
   store: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="16" height="16" fill="#FF9800" stroke="#000" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="12" fill="#000">$</text></svg>`
 };
 
-
 const locations = [
   { id: 1,  name: "Franklin's House", description: "Casa de Franklin en Vinewood Hills", type: 'casa',   coords: [-118.38, 34.10], color: '#2196F3' },
   { id: 2,  name: "Michael's Mansion", description: "Mansión de Michael en Rockford Hills",     type: 'casa',   coords: [-118.50, 34.15], color: '#2196F3' },
@@ -51,7 +50,6 @@ export default function App() {
   const [mapLoaded, setMapLoaded] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(window.innerWidth > 1024);
 
-
   useEffect(() => {
     const handleResize = () => {
       setSidebarOpen(window.innerWidth > 1024);
@@ -65,11 +63,9 @@ export default function App() {
     };
   }, []);
 
-
   useEffect(() => {
     setTimeout(() => map.current && map.current.resize(), 0);
   }, [sidebarOpen]);
-
 
   useEffect(() => {
     let cancelled = false;
@@ -77,20 +73,16 @@ export default function App() {
     const init = async () => {
       if (view !== 'map') return;
 
-
+      
       if (map.current) {
         requestAnimationFrame(() => map.current && map.current.resize());
         return;
       }
 
       await waitForVisible(mapContainer.current).catch(() => {});
-
       if (cancelled) return;
 
-     /*  if (!maplibregl.supported()) {
-        console.error('WebGL no soportado.');
-        return;
-      } */
+      
 
       const m = new maplibregl.Map({
         container: mapContainer.current,
@@ -154,7 +146,6 @@ export default function App() {
 
     init();
 
-    
     return () => {
       cancelled = true;
       if (map.current && view !== 'map') {
@@ -172,62 +163,72 @@ export default function App() {
     setSelectedLocation(null);
   };
 
- 
+  
   if (view === 'home') {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', fontFamily: 'Inter, Segoe UI, sans-serif', color: '#222' }}>
         <header style={{
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-          color: '#fff', padding: '16px 24px'
+          background: '#f5f5f5',
+          color: '#222',
+          padding: '16px 24px',
+          borderBottom: '1px solid #ddd'
         }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>GTA V – Los Santos Explorer</h1>
+          <div style={{
+            maxWidth: 1200,
+            margin: '0 auto',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center'
+          }}>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>GTA V – Los Santos Explorer</h1>
           </div>
         </header>
 
-        <main style={{ flex: 1, background: '#0f1220', color: '#e7e9ef' }}>
+        <main style={{ flex: 1, background: '#fff' }}>
           <section style={{
             maxWidth: 1200, margin: '0 auto', padding: '64px 24px',
             display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 32
           }}>
             <div>
-              <h2 style={{ fontSize: 42, margin: '0 0 12px 0', lineHeight: 1.1 }}>
-                Recorre nuestra <span style={{ color: '#8ea6ff' }}>Ciudad de Los Santos</span>
+              <h2 style={{ fontSize: 38, margin: '0 0 12px 0', lineHeight: 1.2, fontWeight: 700 }}>
+                Recorre nuestra <span style={{ color: '#333' }}>Ciudad de Los Santos</span>
               </h2>
               <p style={{ fontSize: 18, opacity: .9, marginBottom: 24 }}>
                 Mapa interactivo para el Trabajo Práctico (IDS), inspirado en GTA V. Casas, misiones,
                 garajes y tiendas con popups y transiciones suaves.
               </p>
 
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <button
-                  onClick={() => setView('map')}
-                  style={{ background: '#8ea6ff', border: 'none', padding: '12px 20px', borderRadius: 10, fontWeight: 700, cursor: 'pointer' }}>
-                  Entrar al mapa
-                </button>
-              </div>
+              <button
+                onClick={() => setView('map')}
+                style={{
+                  background: '#222',
+                  color: '#fff',
+                  border: '1px solid #222',
+                  padding: '12px 20px',
+                  borderRadius: 6,
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}>
+                Entrar al mapa
+              </button>
             </div>
 
             <div style={{
-              background: 'linear-gradient(135deg, rgba(102,126,234,.25), rgba(118,75,162,.25))',
-              border: '1px solid rgba(142,166,255,.2)',
-              borderRadius: 16, padding: 18
+              background: '#fafafa',
+              border: '1px solid #e6e6e6',
+              borderRadius: 10,
+              padding: 18
             }}>
-              <div style={{
-                background: 'radial-gradient(ellipse at top left, rgba(142,166,255,.45), transparent 60%)',
-                borderRadius: 12, padding: 16
-              }}>
-                <p style={{ margin: 0, opacity: .9 }}>
-                   React + MapLibre GL<br />
-                   Marcadores SVG con popups<br />
-                   Lista de ubicaciones con fly-to<br />
-                   Sidebar responsive con scroll propio
-                </p>
-                <div style={{ height: 12 }} />
-                <small style={{ opacity: .7 }}>
-                  Tip: “Vista general” vuelve al encuadre inicial.
-                </small>
-              </div>
+              <p style={{ margin: 0 }}>
+                • Hecho con <strong>React</strong> + <strong>MapLibre GL</strong><br />
+                • Marcadores SVG con popups<br />
+                • Lista de ubicaciones y fly-to animado<br />
+                • Sidebar responsive con scroll propio
+              </p>
+              <div style={{ height: 12 }} />
+              <small style={{ color: '#555' }}>
+                Tip: usá <strong>“Vista general”</strong> para volver al encuadre inicial.
+              </small>
             </div>
           </section>
 
@@ -240,20 +241,28 @@ export default function App() {
                 { t: 'Tienda', d: 'Comercios y conveniencia.' },
               ].map((c, i) => (
                 <div key={i} style={{
-                  background: 'rgba(255,255,255,.04)',
-                  border: '1px solid rgba(142,166,255,.15)',
-                  borderRadius: 12, padding: 16
+                  background: '#fff',
+                  border: '1px solid #e6e6e6',
+                  borderRadius: 10,
+                  padding: 16
                 }}>
-                  <h3 style={{ margin: '0 0 4px 0', color: '#cfd8ff' }}>{c.t}</h3>
-                  <p style={{ margin: 0, opacity: .85 }}>{c.d}</p>
+                  <h3 style={{ margin: '0 0 6px 0', color: '#222', fontSize: 16 }}>{c.t}</h3>
+                  <p style={{ margin: 0, color: '#555' }}>{c.d}</p>
                 </div>
               ))}
             </div>
           </section>
         </main>
 
-        <footer style={{ background: '#0b0d18', color: '#93a0c4', padding: '16px 24px', textAlign: 'center' }}>
-          TP 1 IDS FIUBA - Rocco Grassano Barbieri (114105) - Santiago Del Monaco (113479)
+        <footer style={{
+          background: '#f5f5f5',
+          color: '#555',
+          padding: '16px 24px',
+          textAlign: 'center',
+          fontSize: 14,
+          borderTop: '1px solid #ddd'
+        }}>
+          TP 1 IDS FIUBA – Rocco Grassano Barbieri (114105) – Santiago Del Monaco (113479)
         </footer>
       </div>
     );
@@ -261,12 +270,14 @@ export default function App() {
 
   
   return (
-    <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column', fontFamily: 'Inter, Segoe UI, sans-serif', color: '#222' }}>
       
       <div style={{
         position: 'relative',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        color: 'white', padding: '20px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+        background: '#f5f5f5',
+        color: '#222',
+        padding: '16px 20px',
+        borderBottom: '1px solid #ddd'
       }}>
         <button
           onClick={() => setView('home')}
@@ -275,25 +286,34 @@ export default function App() {
             left: 12,
             top: '50%',
             transform: 'translateY(-50%)',
-            background: 'white', color: '#667eea',
-            border: 'none', padding: '10px 14px',
-            borderRadius: 8, fontWeight: 700, cursor: 'pointer'
+            background: '#fff',
+            color: '#222',
+            border: '1px solid #ccc',
+            padding: '8px 12px',
+            borderRadius: 6,
+            fontWeight: 600,
+            cursor: 'pointer'
           }}
         >
           ← Volver al inicio
         </button>
 
         <div style={{ maxWidth: 1400, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-          <div style={{ marginLeft: 120 }}>
-            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 'bold' }}>GTA V – Los Santos Explorer</h1>
-            <p style={{ margin: '4px 0 0 0', opacity: 0.9, fontSize: 13 }}>Recorre Los Santos con nuestro mapa interactivo</p>
+          <div style={{ marginLeft: 130 }}>
+            <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>GTA V – Los Santos Explorer</h1>
+            <p style={{ margin: '4px 0 0 0', color: '#555', fontSize: 13 }}>Recorre Los Santos con nuestro mapa interactivo</p>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
               style={{
-                background: 'white', color: '#667eea', border: 'none',
-                padding: '12px 18px', borderRadius: 8, fontSize: 14, fontWeight: 600, cursor: 'pointer',
+                background: '#fff',
+                color: '#222',
+                border: '1px solid #ccc',
+                padding: '8px 12px',
+                borderRadius: 6,
+                fontWeight: 600,
+                cursor: 'pointer',
                 display: window.innerWidth > 1024 ? 'none' : 'block',
               }}
             >
@@ -301,7 +321,15 @@ export default function App() {
             </button>
             <button
               onClick={resetView}
-              style={{ background: 'white', color: '#667eea', border: 'none', padding: '12px 24px', borderRadius: 8, fontSize: 14, fontWeight: 600, cursor: 'pointer' }}
+              style={{
+                background: '#fff',
+                color: '#222',
+                border: '1px solid #ccc',
+                padding: '8px 14px',
+                borderRadius: 6,
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
             >
               Vista general
             </button>
@@ -313,7 +341,7 @@ export default function App() {
         
         <div
           style={{
-            width: 320, background: 'white', boxShadow: '2px 0 10px rgba(0,0,0,0.1)',
+            width: 320, background: '#fff', boxShadow: '2px 0 10px rgba(0,0,0,0.06)',
             position: window.innerWidth <= 1024 ? 'absolute' : 'relative',
             zIndex: 5, height: '100%',
             transform: sidebarOpen ? 'translateX(0)' : 'translateX(-100%)',
@@ -322,13 +350,13 @@ export default function App() {
           }}
         >
           <div style={{ padding: 20, flex: 1, minHeight: 0, overflowY: 'auto' }}>
-            <h2 style={{ margin: '0 0 16px 0' }}>Ubicaciones</h2>
+            <h2 style={{ margin: '0 0 16px 0', fontSize: 18 }}>Ubicaciones</h2>
 
             <div style={{ marginBottom: 16 }}>
               {legend.map(item => (
                 <div key={item.key} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, fontSize: 13 }}>
                   <div dangerouslySetInnerHTML={{ __html: icons[item.key] }} style={{ width: 20, height: 20 }} />
-                  <span style={{ color: '#666' }}>{item.label}</span>
+                  <span style={{ color: '#555' }}>{item.label}</span>
                 </div>
               ))}
             </div>
@@ -345,12 +373,13 @@ export default function App() {
                   }}
                   style={{
                     padding: 12,
-                    background: selectedLocation?.id === loc.id ? '#eef1ff' : '#f9f9f9',
+                    background: selectedLocation?.id === loc.id ? '#f2f4f7' : '#fafafa',
+                    border: '1px solid #e8e8e8',
                     borderRadius: 8, cursor: 'pointer'
                   }}
                 >
-                  <strong>{loc.name}</strong>
-                  <p style={{ margin: 0, fontSize: 13 }}>{loc.description}</p>
+                  <strong style={{ color: '#222' }}>{loc.name}</strong>
+                  <p style={{ margin: 0, fontSize: 13, color: '#555' }}>{loc.description}</p>
                 </div>
               ))}
             </div>
@@ -361,14 +390,14 @@ export default function App() {
               style={{
                 position: 'sticky', bottom: 0,
                 padding: 15,
-                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                color: 'white', borderTopLeftRadius: 10, borderTopRightRadius: 10,
-                boxShadow: '0 -2px 8px rgba(0,0,0,0.12)',
+                background: '#f5f5f5',
+                color: '#222',
+                borderTop: '1px solid #e0e0e0'
               }}
             >
               <h3 style={{ margin: '0 0 6px 0', fontSize: 16 }}>Ubicación seleccionada</h3>
               <p style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>{selectedLocation.name}</p>
-              <p style={{ margin: '6px 0 0 0', fontSize: 12, opacity: 0.9 }}>
+              <p style={{ margin: '6px 0 0 0', fontSize: 12, color: '#555' }}>
                 Lat: {selectedLocation.coords[1].toFixed(4)}, Lng: {selectedLocation.coords[0].toFixed(4)}
               </p>
             </div>
@@ -381,21 +410,25 @@ export default function App() {
           {!mapLoaded && (
             <div style={{
               position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)',
-              background: 'white', padding: '20px 40px', borderRadius: 10, boxShadow: '0 4px 6px rgba(0,0,0,0.1)', textAlign: 'center'
+              background: '#fff', padding: '20px 40px', borderRadius: 10, boxShadow: '0 4px 6px rgba(0,0,0,0.08)', textAlign: 'center'
             }}>
               <div style={{
-                width: 40, height: 40, border: '4px solid #f3f3f3', borderTop: '4px solid #667eea',
-                borderRadius: '50%', margin: '0 auto 10px'
+                width: 40, height: 40, border: '4px solid #f0f0f0', borderTop: '4px solid #222',
+                borderRadius: '50%', margin: '0 auto 10px', animation: 'spin 1s linear infinite'
               }} />
-              <p style={{ margin: 0, color: '#666' }}>Cargando mapa...</p>
+              <p style={{ margin: 0, color: '#555' }}>Cargando mapa...</p>
             </div>
           )}
 
-          <div style={{ position: 'absolute', top: 20, left: 20, background: '#fff', padding: '12px 16px', borderRadius: 10, boxShadow: '0 2px 10px rgba(0,0,0,.1)' }}>
-            <p style={{ margin: 0, fontSize: 13, color: '#333', fontWeight: 600 }}>
+          <div style={{
+            position: 'absolute', top: 20, left: 20, background: '#fff',
+            padding: '12px 16px', borderRadius: 10, boxShadow: '0 2px 10px rgba(0,0,0,.06)',
+            border: '1px solid #eee'
+          }}>
+            <p style={{ margin: 0, fontSize: 13, color: '#222', fontWeight: 600 }}>
               Tema 2 Los Santos - IDS
             </p>
-            <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#666' }}>
+            <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#555' }}>
               {locations.length} ubicaciones representadas
             </p>
           </div>
