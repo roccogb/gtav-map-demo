@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/gtav-map-demo/static/css/main.89197c03.css",
+    "main.js": "/gtav-map-demo/static/js/main.dc213ce7.js",
+    "index.html": "/gtav-map-demo/index.html",
+    "main.89197c03.css.map": "/gtav-map-demo/static/css/main.89197c03.css.map",
+    "main.dc213ce7.js.map": "/gtav-map-demo/static/js/main.dc213ce7.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.89197c03.css",
+    "static/js/main.dc213ce7.js"
+  ]
+}
