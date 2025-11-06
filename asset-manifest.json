@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/gtav-map-demo/static/css/main.89197c03.css",
-    "main.js": "/gtav-map-demo/static/js/main.bd2ce107.js",
+    "main.js": "/gtav-map-demo/static/js/main.d447980c.js",
     "index.html": "/gtav-map-demo/index.html",
     "main.89197c03.css.map": "/gtav-map-demo/static/css/main.89197c03.css.map",
-    "main.bd2ce107.js.map": "/gtav-map-demo/static/js/main.bd2ce107.js.map"
+    "main.d447980c.js.map": "/gtav-map-demo/static/js/main.d447980c.js.map"
   },
   "entrypoints": [
     "static/css/main.89197c03.css",
-    "static/js/main.bd2ce107.js"
+    "static/js/main.d447980c.js"
   ]
 }
